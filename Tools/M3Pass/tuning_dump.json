@@ -1,0 +1,1723 @@
+{
+ "actors": [
+  {
+   "class": "PlayerStart",
+   "label": "PlayerStart",
+   "loc": [
+    -3490,
+    3370,
+    92
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "CollisionCapsule": {
+     "capsule_radius": 40.0,
+     "capsule_half_height": 92.0,
+     "relative_location": [
+      -3490.0,
+      3370.0,
+      92.0
+     ]
+    },
+    "Sprite": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Sprite2": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Arrow": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "RecastNavMesh",
+   "label": "RecastNavMesh-Default",
+   "loc": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "SceneComp": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "NavRenderingComp": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "NavMeshBoundsVolume",
+   "label": "NavMeshBoundsVolume",
+   "loc": [
+    -20,
+    20,
+    10
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "BrushComponent0": {
+     "relative_location": [
+      -20.0,
+      20.0,
+      10.0
+     ]
+    }
+   },
+   "bounds_extent": [
+    4000.0,
+    4000.0,
+    100.0
+   ]
+  },
+  {
+   "class": "BP_Exit_C",
+   "label": "BP_Exit",
+   "loc": [
+    -3720,
+    -2800,
+    230
+   ],
+   "yaw": 91,
+   "vars": {
+    "IsUnlocked": false
+   },
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      -3720.0,
+      -2800.0,
+      230.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "DoorMesh": {
+     "relative_location": [
+      0.0,
+      -40.0,
+      -110.0
+     ]
+    },
+    "ExitTrigger": {
+     "box_extent": [
+      120.0,
+      120.0,
+      120.0
+     ],
+     "relative_location": [
+      0.0,
+      0.0,
+      -100.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_Key_C",
+   "label": "Cone",
+   "loc": [
+    -950,
+    2590,
+    50
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      -950.0,
+      2590.0,
+      50.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Sphere": {
+     "sphere_radius": 80.0,
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "StaticMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_Key_C",
+   "label": "Cone2",
+   "loc": [
+    2490,
+    3660,
+    50
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      2490.0,
+      3660.0,
+      50.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Sphere": {
+     "sphere_radius": 80.0,
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "StaticMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_Key_C",
+   "label": "Cone3",
+   "loc": [
+    2900,
+    1660,
+    50
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      2900.0,
+      1660.0,
+      50.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Sphere": {
+     "sphere_radius": 80.0,
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "StaticMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_Key_C",
+   "label": "Cone4",
+   "loc": [
+    3680,
+    -2470,
+    50
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      3680.0,
+      -2470.0,
+      50.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Sphere": {
+     "sphere_radius": 80.0,
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "StaticMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_Key_C",
+   "label": "Cone5",
+   "loc": [
+    1040,
+    -3670,
+    50
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      1040.0,
+      -3670.0,
+      50.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Sphere": {
+     "sphere_radius": 80.0,
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "StaticMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_Key_C",
+   "label": "Cone6",
+   "loc": [
+    -1660,
+    -3060,
+    50
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      -1660.0,
+      -3060.0,
+      50.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Sphere": {
+     "sphere_radius": 80.0,
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "StaticMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_Key_C",
+   "label": "Cone7",
+   "loc": [
+    120,
+    1050,
+    50
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      120.0,
+      1050.0,
+      50.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Sphere": {
+     "sphere_radius": 80.0,
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "StaticMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_Key_C",
+   "label": "Cone8",
+   "loc": [
+    340,
+    -1290,
+    50
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      340.0,
+      -1290.0,
+      50.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Sphere": {
+     "sphere_radius": 80.0,
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "StaticMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_Key_C",
+   "label": "Cone9",
+   "loc": [
+    120,
+    -3520,
+    50
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      120.0,
+      -3520.0,
+      50.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Sphere": {
+     "sphere_radius": 80.0,
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "StaticMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_Key_C",
+   "label": "Cone10",
+   "loc": [
+    -3060,
+    -3610,
+    50
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      -3060.0,
+      -3610.0,
+      50.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Sphere": {
+     "sphere_radius": 80.0,
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "StaticMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_AlarmTrap_C",
+   "label": "BP_AlarmTrap",
+   "loc": [
+    -1700,
+    80,
+    0
+   ],
+   "yaw": 0,
+   "vars": {
+    "RearmTime": 5.0,
+    "IsArmed": true
+   },
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      -1700.0,
+      80.0,
+      0.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "PlateMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Trigger": {
+     "box_extent": [
+      100.0,
+      100.0,
+      60.0
+     ],
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_AlarmTrap_C",
+   "label": "BP_AlarmTrap2",
+   "loc": [
+    300,
+    -980,
+    0
+   ],
+   "yaw": 0,
+   "vars": {
+    "RearmTime": 5.0,
+    "IsArmed": true
+   },
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      300.0,
+      -980.0,
+      0.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "PlateMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Trigger": {
+     "box_extent": [
+      100.0,
+      100.0,
+      60.0
+     ],
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_AlarmTrap_C",
+   "label": "BP_AlarmTrap3",
+   "loc": [
+    310,
+    3510,
+    0
+   ],
+   "yaw": 0,
+   "vars": {
+    "RearmTime": 5.0,
+    "IsArmed": true
+   },
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      310.0,
+      3510.0,
+      0.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "PlateMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Trigger": {
+     "box_extent": [
+      100.0,
+      100.0,
+      60.0
+     ],
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_AlarmTrap_C",
+   "label": "BP_AlarmTrap4",
+   "loc": [
+    3190,
+    2860,
+    0
+   ],
+   "yaw": 0,
+   "vars": {
+    "RearmTime": 5.0,
+    "IsArmed": true
+   },
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      3190.0,
+      2860.0,
+      0.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "PlateMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Trigger": {
+     "box_extent": [
+      100.0,
+      100.0,
+      60.0
+     ],
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_AlarmTrap_C",
+   "label": "BP_AlarmTrap5",
+   "loc": [
+    3200,
+    -290,
+    0
+   ],
+   "yaw": 0,
+   "vars": {
+    "RearmTime": 5.0,
+    "IsArmed": true
+   },
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      3200.0,
+      -290.0,
+      0.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "PlateMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Trigger": {
+     "box_extent": [
+      100.0,
+      100.0,
+      60.0
+     ],
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_AlarmTrap_C",
+   "label": "BP_AlarmTrap6",
+   "loc": [
+    3490,
+    -2890,
+    0
+   ],
+   "yaw": 0,
+   "vars": {
+    "RearmTime": 5.0,
+    "IsArmed": true
+   },
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      3490.0,
+      -2890.0,
+      0.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "PlateMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Trigger": {
+     "box_extent": [
+      100.0,
+      100.0,
+      60.0
+     ],
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_AlarmTrap_C",
+   "label": "BP_AlarmTrap7",
+   "loc": [
+    1730,
+    -3130,
+    0
+   ],
+   "yaw": 0,
+   "vars": {
+    "RearmTime": 5.0,
+    "IsArmed": true
+   },
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      1730.0,
+      -3130.0,
+      0.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "PlateMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Trigger": {
+     "box_extent": [
+      100.0,
+      100.0,
+      60.0
+     ],
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_AlarmTrap_C",
+   "label": "BP_AlarmTrap8",
+   "loc": [
+    210,
+    -3120,
+    0
+   ],
+   "yaw": 0,
+   "vars": {
+    "RearmTime": 5.0,
+    "IsArmed": true
+   },
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      210.0,
+      -3120.0,
+      0.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "PlateMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Trigger": {
+     "box_extent": [
+      100.0,
+      100.0,
+      60.0
+     ],
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_AlarmTrap_C",
+   "label": "BP_AlarmTrap9",
+   "loc": [
+    -3280,
+    -2370,
+    0
+   ],
+   "yaw": 0,
+   "vars": {
+    "RearmTime": 5.0,
+    "IsArmed": true
+   },
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      -3280.0,
+      -2370.0,
+      0.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "PlateMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Trigger": {
+     "box_extent": [
+      100.0,
+      100.0,
+      60.0
+     ],
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_AlarmTrap_C",
+   "label": "BP_AlarmTrap10",
+   "loc": [
+    -3070,
+    -1280,
+    0
+   ],
+   "yaw": 0,
+   "vars": {
+    "RearmTime": 5.0,
+    "IsArmed": true
+   },
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      -3070.0,
+      -1280.0,
+      0.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "PlateMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Trigger": {
+     "box_extent": [
+      100.0,
+      100.0,
+      60.0
+     ],
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_AlarmTrap_C",
+   "label": "BP_AlarmTrap11",
+   "loc": [
+    -1800,
+    -2440,
+    0
+   ],
+   "yaw": 0,
+   "vars": {
+    "RearmTime": 5.0,
+    "IsArmed": true
+   },
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      -1800.0,
+      -2440.0,
+      0.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "PlateMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Trigger": {
+     "box_extent": [
+      100.0,
+      100.0,
+      60.0
+     ],
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_AlarmTrap_C",
+   "label": "BP_AlarmTrap12",
+   "loc": [
+    -2720,
+    -3430,
+    0
+   ],
+   "yaw": 0,
+   "vars": {
+    "RearmTime": 5.0,
+    "IsArmed": true
+   },
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      -2720.0,
+      -3430.0,
+      0.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "PlateMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Trigger": {
+     "box_extent": [
+      100.0,
+      100.0,
+      60.0
+     ],
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_AlarmTrap_C",
+   "label": "BP_AlarmTrap13",
+   "loc": [
+    310,
+    820,
+    0
+   ],
+   "yaw": 0,
+   "vars": {
+    "RearmTime": 5.0,
+    "IsArmed": true
+   },
+   "comps": {
+    "DefaultSceneRoot": {
+     "relative_location": [
+      310.0,
+      820.0,
+      0.0
+     ]
+    },
+    "BillboardComponent_1": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "PlateMesh": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Trigger": {
+     "box_extent": [
+      100.0,
+      100.0,
+      60.0
+     ],
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "TargetPoint",
+   "label": "Warden1_Patrol_1",
+   "loc": [
+    -770,
+    1910,
+    88
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "SceneComp": {
+     "relative_location": [
+      -770.0,
+      1910.0,
+      88.0
+     ]
+    },
+    "Sprite": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Arrow": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "TargetPoint",
+   "label": "Warden1_Patrol_2",
+   "loc": [
+    -770,
+    710,
+    88
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "SceneComp": {
+     "relative_location": [
+      -770.0,
+      710.0,
+      88.0
+     ]
+    },
+    "Sprite": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Arrow": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "TargetPoint",
+   "label": "Warden1_Patrol_3",
+   "loc": [
+    -1970,
+    710,
+    88
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "SceneComp": {
+     "relative_location": [
+      -1970.0,
+      710.0,
+      88.0
+     ]
+    },
+    "Sprite": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Arrow": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "TargetPoint",
+   "label": "Warden1_Patrol_4",
+   "loc": [
+    -1970,
+    1910,
+    88
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "SceneComp": {
+     "relative_location": [
+      -1970.0,
+      1910.0,
+      88.0
+     ]
+    },
+    "Sprite": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Arrow": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "TargetPoint",
+   "label": "Warden2_Patrol_1",
+   "loc": [
+    2350,
+    -2110,
+    88
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "SceneComp": {
+     "relative_location": [
+      2350.0,
+      -2110.0,
+      88.0
+     ]
+    },
+    "Sprite": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Arrow": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "TargetPoint",
+   "label": "Warden2_Patrol_2",
+   "loc": [
+    2350,
+    -3310,
+    88
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "SceneComp": {
+     "relative_location": [
+      2350.0,
+      -3310.0,
+      88.0
+     ]
+    },
+    "Sprite": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Arrow": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "TargetPoint",
+   "label": "Warden2_Patrol_3",
+   "loc": [
+    1150,
+    -3310,
+    88
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "SceneComp": {
+     "relative_location": [
+      1150.0,
+      -3310.0,
+      88.0
+     ]
+    },
+    "Sprite": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Arrow": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "TargetPoint",
+   "label": "Warden2_Patrol_4",
+   "loc": [
+    1150,
+    -2110,
+    88
+   ],
+   "yaw": 0,
+   "vars": {},
+   "comps": {
+    "SceneComp": {
+     "relative_location": [
+      1150.0,
+      -2110.0,
+      88.0
+     ]
+    },
+    "Sprite": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Arrow": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_Warden_C",
+   "label": "BP_Warden1",
+   "loc": [
+    -1370,
+    1310,
+    88
+   ],
+   "yaw": 0,
+   "vars": {
+    "ChaseSpeed": 550.0,
+    "PatrolSpeed": 250.0,
+    "CrouchDetectRange": 700.0
+   },
+   "comps": {
+    "CollisionCylinder": {
+     "capsule_radius": 34.0,
+     "capsule_half_height": 88.0,
+     "relative_location": [
+      -1370.0,
+      1310.0,
+      88.0
+     ]
+    },
+    "Arrow": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "CharMoveComp": {
+     "max_walk_speed": 250.0,
+     "max_walk_speed_crouched": 300.0,
+     "max_acceleration": 2048.0,
+     "braking_deceleration_walking": 2048.0,
+     "jump_z_velocity": 420.0
+    },
+    "CharacterMesh0": {
+     "relative_location": [
+      0.0,
+      0.0,
+      -90.0
+     ]
+    },
+    "PawnSensing": {
+     "sight_radius": 1500.0,
+     "peripheral_vision_angle": 60.0,
+     "sensing_interval": 0.25,
+     "hearing_threshold": 1400.0,
+     "los_hearing_threshold": 2800.0,
+     "hearing_max_sound_age": 1.0,
+     "only_sense_players": true,
+     "see_pawns": true,
+     "hear_noises": true
+    },
+    "CatchRange": {
+     "sphere_radius": 100.0,
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "class": "BP_Warden_C",
+   "label": "BP_Warden2",
+   "loc": [
+    1750,
+    -2710,
+    88
+   ],
+   "yaw": 0,
+   "vars": {
+    "ChaseSpeed": 550.0,
+    "PatrolSpeed": 250.0,
+    "CrouchDetectRange": 700.0
+   },
+   "comps": {
+    "CollisionCylinder": {
+     "capsule_radius": 34.0,
+     "capsule_half_height": 88.0,
+     "relative_location": [
+      1750.0,
+      -2710.0,
+      88.0
+     ]
+    },
+    "Arrow": {
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "CharMoveComp": {
+     "max_walk_speed": 250.0,
+     "max_walk_speed_crouched": 300.0,
+     "max_acceleration": 2048.0,
+     "braking_deceleration_walking": 2048.0,
+     "jump_z_velocity": 420.0
+    },
+    "CharacterMesh0": {
+     "relative_location": [
+      0.0,
+      0.0,
+      -90.0
+     ]
+    },
+    "PawnSensing": {
+     "sight_radius": 1500.0,
+     "peripheral_vision_angle": 60.0,
+     "sensing_interval": 0.25,
+     "hearing_threshold": 1400.0,
+     "los_hearing_threshold": 2800.0,
+     "hearing_max_sound_age": 1.0,
+     "only_sense_players": true,
+     "see_pawns": true,
+     "hear_noises": true
+    },
+    "CatchRange": {
+     "sphere_radius": 100.0,
+     "relative_location": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ ],
+ "cdo": {
+  "BP_ThirdPersonCharacter": {
+   "SprintSpeed": 800.0,
+   "MaxStamina": 100.0,
+   "Stamina": 100.0,
+   "StaminaDrain": 25.0,
+   "StaminaRegen": 15.0
+  },
+  "BP_Warden": {
+   "ChaseSpeed": 550.0,
+   "PatrolSpeed": 250.0,
+   "CrouchDetectRange": 700.0
+  },
+  "BP_ThirdPersonGameMode": {
+   "KeysRequired": 5,
+   "KeysCollected": 0
+  },
+  "BP_AlarmTrap": {
+   "RearmTime": 5.0,
+   "IsArmed": true
+  }
+ },
+ "paths": {
+  "PlayerStart -> BP_Exit": 6251,
+  "PlayerStart -> Cone": 4098,
+  "PlayerStart -> Cone2": 6724,
+  "PlayerStart -> Cone3": 7953,
+  "PlayerStart -> Cone4": 10629,
+  "PlayerStart -> Cone5": 11280,
+  "PlayerStart -> Cone6": 7181,
+  "PlayerStart -> Cone7": 5443,
+  "PlayerStart -> Cone8": 7642,
+  "PlayerStart -> Cone9": 9779,
+  "PlayerStart -> Cone10": 11342,
+  "PlayerStart -> BP_Warden1": 5135,
+  "PlayerStart -> BP_Warden2": 9768,
+  "BP_Exit -> Cone": 9137,
+  "BP_Exit -> Cone2": 11762,
+  "BP_Exit -> Cone3": 12992,
+  "BP_Exit -> Cone4": 15667,
+  "BP_Exit -> Cone5": 16318,
+  "BP_Exit -> Cone6": 2481,
+  "BP_Exit -> Cone7": 10481,
+  "BP_Exit -> Cone8": 12680,
+  "BP_Exit -> Cone9": 14818,
+  "BP_Exit -> Cone10": 16380,
+  "BP_Exit -> BP_Warden1": 10173,
+  "BP_Exit -> BP_Warden2": 14807,
+  "Cone -> Cone2": 4079,
+  "Cone -> Cone3": 5274,
+  "Cone -> Cone4": 7083,
+  "Cone -> Cone5": 7720,
+  "Cone -> Cone6": 10032,
+  "Cone -> Cone7": 1897,
+  "Cone -> Cone8": 4093,
+  "Cone -> Cone9": 6203,
+  "Cone -> Cone10": 7700,
+  "Cone -> BP_Warden1": 1347,
+  "Cone -> BP_Warden2": 6222,
+  "Cone2 -> Cone3": 2657,
+  "Cone2 -> Cone4": 10510,
+  "Cone2 -> Cone5": 11161,
+  "Cone2 -> Cone6": 12640,
+  "Cone2 -> Cone7": 5324,
+  "Cone2 -> Cone8": 7523,
+  "Cone2 -> Cone9": 9660,
+  "Cone2 -> Cone10": 11223,
+  "Cone2 -> BP_Warden1": 5016,
+  "Cone2 -> BP_Warden2": 9649,
+  "Cone3 -> Cone4": 7503,
+  "Cone3 -> Cone5": 7821,
+  "Cone3 -> Cone6": 13901,
+  "Cone3 -> Cone7": 3864,
+  "Cone3 -> Cone8": 4995,
+  "Cone3 -> Cone9": 7207,
+  "Cone3 -> Cone10": 9336,
+  "Cone3 -> BP_Warden1": 5374,
+  "Cone3 -> BP_Warden2": 6681,
+  "Cone4 -> Cone5": 3629,
+  "Cone4 -> Cone6": 17184,
+  "Cone4 -> Cone7": 5209,
+  "Cone4 -> Cone8": 3554,
+  "Cone4 -> Cone9": 4700,
+  "Cone4 -> Cone10": 7272,
+  "Cone4 -> BP_Warden1": 6387,
+  "Cone4 -> BP_Warden2": 2444,
+  "Cone5 -> Cone6": 17240,
+  "Cone5 -> Cone7": 5632,
+  "Cone5 -> Cone8": 3752,
+  "Cone5 -> Cone9": 4507,
+  "Cone5 -> Cone10": 7270,
+  "Cone5 -> BP_Warden1": 6731,
+  "Cone5 -> BP_Warden2": 1194,
+  "Cone6 -> Cone7": 11367,
+  "Cone6 -> Cone8": 13566,
+  "Cone6 -> Cone9": 15797,
+  "Cone6 -> Cone10": 17359,
+  "Cone6 -> BP_Warden1": 11059,
+  "Cone6 -> BP_Warden2": 15786,
+  "Cone7 -> Cone8": 2384,
+  "Cone7 -> Cone9": 4624,
+  "Cone7 -> Cone10": 6508,
+  "Cone7 -> BP_Warden1": 1513,
+  "Cone7 -> BP_Warden2": 4366,
+  "Cone8 -> Cone9": 2241,
+  "Cone8 -> Cone10": 4408,
+  "Cone8 -> BP_Warden1": 3112,
+  "Cone8 -> BP_Warden2": 2337,
+  "Cone9 -> Cone10": 3181,
+  "Cone9 -> BP_Warden1": 5055,
+  "Cone9 -> BP_Warden2": 3367,
+  "Cone10 -> BP_Warden1": 6447,
+  "Cone10 -> BP_Warden2": 5975,
+  "BP_Warden1 -> BP_Warden2": 5375
+ }
+}
