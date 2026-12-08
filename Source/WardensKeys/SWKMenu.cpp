@@ -42,10 +42,11 @@ void SWKMenu::Construct(const FArguments& InArgs)
 		"Mouse            Look\n"
 		"Left Shift       Sprint (uses stamina)\n"
 		"C                Crouch (harder to spot)\n"
+		"E                Search lockers, drawers and crates\n"
 		"Space            Jump\n"
 		"Esc / P          Pause\n"
 		"\n"
-		"Goal: collect 5 of the 10 keys, then reach the exit.\n"
+		"Goal: find 5 of the 10 hidden keys, then reach the exit.\n"
 		"Stay out of the Wardens' sight and avoid the alarm traps.");
 
 	TSharedRef<SVerticalBox> Buttons = SNew(SVerticalBox);

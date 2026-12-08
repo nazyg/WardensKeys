@@ -1,4 +1,11 @@
 #include "WKPolishSubsystem.h"
+#include "WKSearchSpot.h"
+
+#include "Components/InputComponent.h"
+#include "Components/LightComponent.h"
+#include "Engine/PointLight.h"
+#include "GameFramework/PlayerController.h"
+#include "NavigationSystem.h"
 
 #include "AIController.h"
 #include "Components/AudioComponent.h"
@@ -84,6 +91,16 @@ namespace WKPolish
 	constexpr float NoiseRadiusSprint = 1000.f;  // crouching makes no noise
 	constexpr float SprintSpeedThreshold = 650.f;
 	constexpr float NoiseCooldown = 1.5f;
+
+	// Giving up a chase
+	constexpr float ChaseLoseDistance = 1400.f;  // further than this: Warden gives up at once
+	constexpr float ChaseLoseSightTime = 2.0f;   // out of sight this long: Warden gives up
+	constexpr float ChaseSightRange = 1200.f;    // also applied as the Warden's PawnSensing sight radius
+	constexpr float ReaggroCooldown = 4.0f;      // after giving up, the Warden ignores the player this long
+
+	// Searchable furniture
+	constexpr int32 DecoySpots = 6;            // empty lockers/nightstands/crates
+	constexpr float SearchNoiseRadius = 500.f;  // Wardens this close hear the player searching
 
 	// Music
 	constexpr float CalmMusicVolume = 0.35f;
@@ -243,6 +260,8 @@ void AWKPolishManager::BeginPlay()
 
 	SetupWardens();
 	ApplyTuning();
+	SetupSearchSpots();
+	BindInteractKey();
 
 	if (USoundBase* Calm = LoadObject<USoundBase>(nullptr, TEXT("/Game/GAME3020/Audio/MUS_Calm_Loop.MUS_Calm_Loop")))
 	{
@@ -252,6 +271,116 @@ void AWKPolishManager::BeginPlay()
 	if (USoundBase* Chase = LoadObject<USoundBase>(nullptr, TEXT("/Game/GAME3020/Audio/MUS_Chase_Loop.MUS_Chase_Loop")))
 	{
 		ChaseMusic = UGameplayStatics::CreateSound2D(this, Chase, 1.f, 1.f, 0.f, nullptr, false, false);
+	}
+}
+
+void AWKPolishManager::SetupSearchSpots()
+{
+	UWorld* World = GetWorld();
+	if (!World) return;
+
+	TArray<AActor*> Keys;
+	for (TActorIterator<AActor> It(World); It; ++It)
+	{
+		if (WKPolish::IsBlueprintNamed(*It, TEXT("BP_Key"))) Keys.Add(*It);
+	}
+	if (Keys.Num() == 0) return;
+
+	FRandomStream Rng(3020);
+	auto FloorAt = [World](const FVector& P, const AActor* Ignore) -> FVector
+	{
+		FHitResult Hit;
+		FCollisionQueryParams Params(TEXT("WKSearchFloor"), false, Ignore);
+		if (World->LineTraceSingleByChannel(Hit, P + FVector(0, 0, 50), P - FVector(0, 0, 500), ECC_Visibility, Params))
+		{
+			return Hit.ImpactPoint;
+		}
+		return P - FVector(0, 0, 50);
+	};
+	auto SpawnSpot = [this, World, &Rng](const FVector& Floor, AActor* Key)
+	{
+		FActorSpawnParameters Params;
+		Params.ObjectFlags |= RF_Transient;
+		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		const FRotator Yaw(0.f, 90.f * Rng.RandRange(0, 3), 0.f);
+		if (AWKSearchSpot* Spot = World->SpawnActor<AWKSearchSpot>(AWKSearchSpot::StaticClass(), FTransform(Yaw, Floor), Params))
+		{
+			Spot->Init(static_cast<EWKSearchStyle>(Rng.RandRange(0, 2)), Key);
+			SearchSpots.Add(Spot);
+		}
+	};
+
+	// One piece of furniture where each key was; the key hides inside it.
+	TArray<FVector> Used;
+	for (AActor* Key : Keys)
+	{
+		const FVector Floor = FloorAt(Key->GetActorLocation(), Key);
+		SpawnSpot(Floor, Key);
+		Used.Add(Floor);
+	}
+
+	// The glowing lights over the keys would give them away: switch those off.
+	for (TActorIterator<APointLight> It(World); It; ++It)
+	{
+		for (AActor* Key : Keys)
+		{
+			if (FVector::Dist2D(It->GetActorLocation(), Key->GetActorLocation()) < 250.f)
+			{
+				It->GetLightComponent()->SetVisibility(false);
+				break;
+			}
+		}
+	}
+
+	// Empty decoys near the keys, so the player has to search.
+	UNavigationSystemV1* Nav = UNavigationSystemV1::GetCurrent(World);
+	const ACharacter* Player = UGameplayStatics::GetPlayerCharacter(this, 0);
+	int32 Placed = 0;
+	for (int32 Attempt = 0; Nav && Placed < WKPolish::DecoySpots && Attempt < 60; ++Attempt)
+	{
+		const FVector Origin = Keys[Rng.RandRange(0, Keys.Num() - 1)]->GetActorLocation();
+		FNavLocation NavLoc;
+		if (!Nav->GetRandomReachablePointInRadius(Origin, 1200.f, NavLoc)) continue;
+		bool bTooClose = Player && FVector::Dist2D(NavLoc.Location, Player->GetActorLocation()) < 600.f;
+		for (const FVector& U : Used) bTooClose |= FVector::Dist2D(U, NavLoc.Location) < 400.f;
+		if (bTooClose) continue;
+		const FVector Floor = FloorAt(NavLoc.Location, nullptr);
+		SpawnSpot(Floor, nullptr);
+		Used.Add(Floor);
+		++Placed;
+	}
+}
+
+void AWKPolishManager::BindInteractKey()
+{
+	APlayerController* PC = GetWorld() ? GetWorld()->GetFirstPlayerController() : nullptr;
+	if (bInteractBound || !PC) return;
+	EnableInput(PC);
+	if (InputComponent)
+	{
+		InputComponent->BindKey(EKeys::E, IE_Pressed, this, &AWKPolishManager::HandleInteract);
+		InputComponent->BindKey(EKeys::Gamepad_FaceButton_Left, IE_Pressed, this, &AWKPolishManager::HandleInteract);
+		bInteractBound = true;
+	}
+}
+
+void AWKPolishManager::HandleInteract()
+{
+	ACharacter* Player = UGameplayStatics::GetPlayerCharacter(this, 0);
+	if (!Player) return;
+	AWKSearchSpot* Best = nullptr;
+	float BestDist = AWKSearchSpot::InteractRange;
+	for (const TWeakObjectPtr<AWKSearchSpot>& SpotPtr : SearchSpots)
+	{
+		AWKSearchSpot* Spot = SpotPtr.Get();
+		if (!Spot || !Spot->CanSearch()) continue;
+		const float D = FVector::Dist2D(Spot->GetActorLocation(), Player->GetActorLocation());
+		if (D <= BestDist) { BestDist = D; Best = Spot; }
+	}
+	if (Best)
+	{
+		Best->StartSearch();
+		AlertWardensToNoise(Best->GetActorLocation(), WKPolish::SearchNoiseRadius);
 	}
 }
 
@@ -292,6 +421,7 @@ void AWKPolishManager::ApplyTuning()
 		if (UPawnSensingComponent* Sensing = Warden->FindComponentByClass<UPawnSensingComponent>())
 		{
 			Sensing->SetPeripheralVisionAngle(WKPolish::VisionHalfAngle);
+			Sensing->SightRadius = WKPolish::ChaseSightRange;
 		}
 		TArray<USphereComponent*> Spheres;
 		Warden->GetComponents(Spheres);
@@ -336,27 +466,111 @@ void AWKPolishManager::AlertWardensToNoise(const FVector& Location, float Radius
 		if (WKPolish::ReadBool(Warden, TEXT("IsChasing"), bFound)) continue;
 		if (FVector::Dist(Warden->GetActorLocation(), Location) > Radius) continue;
 
-		UFunction* Func = Warden->FindFunction(TEXT("InvestigateNoise"));
-		if (!Func) continue;
-		uint8* Params = static_cast<uint8*>(FMemory_Alloca(Func->ParmsSize));
-		FMemory::Memzero(Params, Func->ParmsSize);
-		for (TFieldIterator<FProperty> It(Func); It && It->HasAnyPropertyFlags(CPF_Parm); ++It)
+		if (CallInvestigate(Warden, Location))
 		{
-			It->InitializeValue_InContainer(Params);
+			Patrol.NoiseCooldown = WKPolish::NoiseCooldown;
 		}
-		if (FStructProperty* LocProp = FindFProperty<FStructProperty>(Func, TEXT("NoiseLocation")))
+	}
+}
+
+bool AWKPolishManager::CallInvestigate(APawn* Warden, const FVector& Location)
+{
+	UFunction* Func = Warden ? Warden->FindFunction(TEXT("InvestigateNoise")) : nullptr;
+	if (!Func) return false;
+	FStructProperty* LocProp = FindFProperty<FStructProperty>(Func, TEXT("NoiseLocation"));
+	if (!LocProp || LocProp->Struct != TBaseStructure<FVector>::Get()) return false;
+
+	uint8* Params = static_cast<uint8*>(FMemory_Alloca(Func->ParmsSize));
+	FMemory::Memzero(Params, Func->ParmsSize);
+	for (TFieldIterator<FProperty> It(Func); It && It->HasAnyPropertyFlags(CPF_Parm); ++It)
+	{
+		It->InitializeValue_InContainer(Params);
+	}
+	*LocProp->ContainerPtrToValuePtr<FVector>(Params) = Location;
+	Warden->ProcessEvent(Func, Params);
+	for (TFieldIterator<FProperty> It(Func); It && It->HasAnyPropertyFlags(CPF_Parm); ++It)
+	{
+		It->DestroyValue_InContainer(Params);
+	}
+	return true;
+}
+
+void AWKPolishManager::StopChase(FWardenPatrol& Patrol)
+{
+	ACharacter* Warden = Cast<ACharacter>(Patrol.Warden.Get());
+	AAIController* AI = Warden ? Cast<AAIController>(Warden->GetController()) : nullptr;
+	if (!AI) return;
+
+	if (FBoolProperty* Prop = FindFProperty<FBoolProperty>(Warden->GetClass(), TEXT("IsChasing")))
+	{
+		Prop->SetPropertyValue_InContainer(Warden, false);
+	}
+	Patrol.bWasChasing = false;
+	AI->StopMovement();
+	double PatrolSpeed = 250.0;
+	WKPolish::ReadNumber(Warden, TEXT("PatrolSpeed"), PatrolSpeed);
+	if (Warden->GetCharacterMovement()) Warden->GetCharacterMovement()->MaxWalkSpeed = static_cast<float>(PatrolSpeed);
+}
+
+void AWKPolishManager::TickChaseGiveUp(float DeltaSeconds)
+{
+	UWorld* World = GetWorld();
+	ACharacter* Player = UGameplayStatics::GetPlayerCharacter(this, 0);
+	if (!World || !Player) return;
+	const float Now = World->GetTimeSeconds();
+
+	for (FWardenPatrol& Patrol : Patrols)
+	{
+		ACharacter* Warden = Cast<ACharacter>(Patrol.Warden.Get());
+		AAIController* AI = Warden ? Cast<AAIController>(Warden->GetController()) : nullptr;
+		if (!AI) continue;
+
+		bool bFound = false;
+		const bool bChasing = WKPolish::ReadBool(Warden, TEXT("IsChasing"), bFound);
+
+		// Just gave up: the Warden ignores the player for a while, so it does not
+		// spot them again straight away and restart the chase.
+		if (Patrol.ReaggroCooldown > 0.f)
 		{
-			if (LocProp->Struct == TBaseStructure<FVector>::Get())
+			Patrol.ReaggroCooldown -= DeltaSeconds;
+			if (bChasing) StopChase(Patrol);
+			if (Patrol.ReaggroCooldown <= 0.f)
 			{
-				*LocProp->ContainerPtrToValuePtr<FVector>(Params) = Location;
-				Warden->ProcessEvent(Func, Params);
-				Patrol.NoiseCooldown = WKPolish::NoiseCooldown;
+				if (UPawnSensingComponent* Sensing = Warden->FindComponentByClass<UPawnSensingComponent>())
+				{
+					Sensing->SetSensingUpdatesEnabled(true);
+				}
 			}
+			continue;
 		}
-		for (TFieldIterator<FProperty> It(Func); It && It->HasAnyPropertyFlags(CPF_Parm); ++It)
+
+		if (!bChasing)
 		{
-			It->DestroyValue_InContainer(Params);
+			Patrol.bWasChasing = false;
+			continue;
 		}
+
+		const float Dist = FVector::Dist(Warden->GetActorLocation(), Player->GetActorLocation());
+		const bool bCanSee = Dist <= WKPolish::ChaseSightRange && AI->LineOfSightTo(Player);
+		if (!Patrol.bWasChasing || bCanSee)
+		{
+			// Chase just started, or the Warden still sees the player.
+			Patrol.bWasChasing = true;
+			Patrol.LastSeenTime = Now;
+		}
+
+		const bool bTooFar = Dist > WKPolish::ChaseLoseDistance;
+		const bool bLostSight = Now - Patrol.LastSeenTime > WKPolish::ChaseLoseSightTime;
+		if (!bTooFar && !bLostSight) continue;
+
+		// Give up: stop chasing, stop looking for a moment, then go back to the patrol route.
+		StopChase(Patrol);
+		if (UPawnSensingComponent* Sensing = Warden->FindComponentByClass<UPawnSensingComponent>())
+		{
+			Sensing->SetSensingUpdatesEnabled(false);
+		}
+		Patrol.ReaggroCooldown = WKPolish::ReaggroCooldown;
+		Patrol.NoiseCooldown = WKPolish::ReaggroCooldown;
 	}
 }
 
@@ -412,6 +626,8 @@ void AWKPolishManager::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	TickFootsteps(DeltaSeconds);
 	TickTraps();
+	BindInteractKey();
+	TickChaseGiveUp(DeltaSeconds);
 	TickPatrol(DeltaSeconds);
 	TickDifficultyCap();
 	TickMusic(DeltaSeconds);

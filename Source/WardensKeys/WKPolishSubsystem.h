@@ -15,6 +15,7 @@ class UStaticMeshComponent;
 class UPointLightComponent;
 class ACharacter;
 class UAudioComponent;
+class AWKSearchSpot;
 
 UCLASS()
 class WARDENSKEYS_API UWKPolishSubsystem : public UWorldSubsystem
@@ -77,6 +78,9 @@ private:
 		float IdleTime = 0.f;
 		bool bMoving = false;
 		float NoiseCooldown = 0.f;
+		float LastSeenTime = 0.f;
+		bool bWasChasing = false;
+		float ReaggroCooldown = 0.f;
 	};
 
 	void SetupWardens();
@@ -86,6 +90,12 @@ private:
 	void ApplyTuning();
 	void TickDifficultyCap();
 	void TickMusic(float DeltaSeconds);
+	void SetupSearchSpots();
+	void BindInteractKey();
+	void HandleInteract();
+	void TickChaseGiveUp(float DeltaSeconds);
+	void StopChase(FWardenPatrol& Patrol);
+	static bool CallInvestigate(APawn* Warden, const FVector& Location);
 	void AlertWardensToNoise(const FVector& Location, float Radius);
 
 	UFUNCTION()
@@ -107,6 +117,9 @@ private:
 
 	UPROPERTY()
 	TObjectPtr<UAudioComponent> ChaseMusic;
+
+	TArray<TWeakObjectPtr<AWKSearchSpot>> SearchSpots;
+	bool bInteractBound = false;
 
 	bool bChaseMusicOn = false;
 	float NoChaseTime = 0.f;

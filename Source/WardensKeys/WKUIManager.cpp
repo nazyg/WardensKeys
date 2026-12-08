@@ -3,6 +3,8 @@
 #include "SWKMenu.h"
 
 #include "Components/InputComponent.h"
+#include "Components/TextBlock.h"
+#include "UObject/UObjectIterator.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
@@ -100,7 +102,34 @@ void AWKUIManager::Tick(float DeltaSeconds)
 	}
 	ExitLockedCooldown = FMath::Max(0.f, ExitLockedCooldown - RealDelta);
 
+	if (!bHudHintPatched)
+	{
+		PatchHudHint();
+	}
+
 	WatchGameplay(DeltaSeconds);
+}
+
+void AWKUIManager::PatchHudHint()
+{
+	// The HUD widget's top line lists the controls; append the search key to it.
+	for (TObjectIterator<UTextBlock> It; It; ++It)
+	{
+		UTextBlock* Block = *It;
+		if (!Block || Block->GetWorld() != GetWorld()) continue;
+		const FString Current = Block->GetText().ToString();
+		if (Current.Contains(TEXT("E Search")))
+		{
+			bHudHintPatched = true;
+			return;
+		}
+		if (Current.EndsWith(TEXT("C Crouch")))
+		{
+			Block->SetText(FText::FromString(Current + TEXT(" · E Search")));
+			bHudHintPatched = true;
+			return;
+		}
+	}
 }
 
 void AWKUIManager::Setup(APlayerController* PC)

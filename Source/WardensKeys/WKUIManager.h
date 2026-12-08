@@ -40,6 +40,10 @@ private:
 
 	void WatchGameplay(float DeltaSeconds);
 
+	/** Adds "E Search" to the controls hint line at the top of WBP_HUD. */
+	void PatchHudHint();
+	bool bHudHintPatched = false;
+
 	UFUNCTION()
 	void HandlePawnOverlap(AActor* OverlappedActor, AActor* OtherActor);
 
